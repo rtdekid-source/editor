@@ -1,4 +1,4 @@
-import { PolyMod, MixinType, SettingType } from "https://cdn.polymodloader.com/cb/PolyTrackMods/PolyModLoader/0.6.3/PolyTypes.js";
+import { PolyMod, MixinType, SettingType } from "https://cdn.polymodloader.com/pml/PolyModLoader/0.6.3/PolyTypes.js";
 
 const MOD_ID = "polytrack-editor-toolkit";
 const PANEL_ID = "ptet-panel";
