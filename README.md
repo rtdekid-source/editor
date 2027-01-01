@@ -1,38 +1,43 @@
 # PolyTrack Editor Toolkit
 
-A PolyModLoader mod for PolyTrack **0.6.3**.
+PolyTrack 0.6.3 / PolyModLoader 0.6.3.
 
 ## Install
 
-Paste this repository URL into PML's mod manager:
+PML repository URL:
 
 `https://cdn.polymodloader.com/gh/rtdekid-source/editor/main/`
 
-The manifest points PolyTrack 0.6.3 to release **0.2.0**.
+Latest release: **0.3.0**. This release has a new mod ID (`polytrack-editor-toolkit-v3`) to avoid PML reusing the previously installed v2 cache entry.
 
-## Version 0.2.0
+## Features
 
-- Keeps the working F8 show/hide shortcut.
-- Adds a live top-down X/Z minimap.
-- Shows occupied track cells using the actual rotated tile footprint for each part.
-- Adds Y-height filters (All or an individual height).
-- Shows part-type counts for the selected height.
-- Refreshes the track snapshot while the panel is open.
+- F8 opens and hides the toolkit while in the editor.
+- Read-only top-down X/Z map of the current track.
+- Uses the rotated tile footprint of each track piece.
+- Filters by individual Y-height layer or All.
+- Lists part-type counts for the selected height.
+- Refreshes while the panel is visible.
 
-## How to use
+## Install/update steps
 
-1. Open a track in the PolyTrack editor.
-2. Press **F8** to open or hide the toolkit.
-3. Choose **All** or a **Y** layer to filter the map and piece counts.
-4. The map refreshes automatically while visible.
+1. Remove the older **PolyTrack Editor Toolkit** entry with ID v2 from PML.
+2. Reload the game.
+3. Add this repository URL again.
+4. Confirm the new mod card says **0.3.0**.
+5. Open a track editor and press **F8**.
 
-## Compatibility and implementation
+## Diagnostic checks
 
-- PolyTrack: `0.6.3`
-- PolyModLoader API: `0.6.3`
-- Editor integration: `112.bundle.js` constructor hook for the editor's track manager and part catalog.
-- Track data: read-only `getTrackData().forEachPart(...)` snapshots and each part's rotated tile footprint.
+In Firefox Console:
+```js
+window.__polyTrackEditorToolkit
+```
+The object should show version `0.3.0`. After opening the editor, `editorAttached` should become `true`.
 
-The minimap is read-only. It does not yet change the track, implement a new selection rectangle, or change layer visibility in the 3D viewport. Those will be separate features after the minimap is confirmed working in-game.
+Console markers:
+- `[polytrack-editor-toolkit-v3] INIT_OK`
+- `[polytrack-editor-toolkit-v3] Editor constructor hook fired.`
+- `[polytrack-editor-toolkit-v3] Editor attached. F8 opens the live minimap.`
 
-Version `0.1.0` is retained as the known-good loader/F8 diagnostic fallback.
+The minimap is read-only. Track editing, new rectangle selection, and viewport layer visibility are not implemented in this release.
