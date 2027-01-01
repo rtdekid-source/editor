@@ -437,16 +437,16 @@ function mountEditorPanel(editor, trackManager, partCatalog) {
       minY = activeLayer;
       maxY = activeLayer;
     } else if (cells.length) {
-      minY = Math.min.apply(null, cells.map(cell => cell.y));
-      maxY = Math.max.apply(null, cells.map(cell => cell.y));
+      minY = cells.reduce((minimum, cell) => Math.min(minimum, cell.y), Infinity);
+      maxY = cells.reduce((maximum, cell) => Math.max(maximum, cell.y), -Infinity);
     } else {
       minY = 0; maxY = 0;
     }
     selectionBounds = { minX, maxX, minY, maxY, minZ, maxZ };
     selectedPart = null;
     updateSelection();
-    setStatus(selectedParts.length + " pieces selected in X " + minX + "–" + maxX + ", Y " + minY + "–" + maxY + ", Z " + minZ + "–" + maxZ + ".");
     setSelectMode(false);
+    setStatus(selectedParts.length + " pieces selected in X " + minX + "–" + maxX + ", Y " + minY + "–" + maxY + ", Z " + minZ + "–" + maxZ + ".");
   }
 
   canvas.addEventListener("pointerdown", event => {
