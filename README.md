@@ -1,6 +1,6 @@
-# PolyTrack Editor Toolkit — clean reset
+# PolyTrack Editor Toolkit
 
-This repository has been reset to a small diagnostic build to verify that PolyModLoader can fetch, import, and initialize the mod cleanly.
+A PolyModLoader mod for PolyTrack **0.6.3**.
 
 ## Install
 
@@ -8,26 +8,31 @@ Paste this repository URL into PML's mod manager:
 
 `https://cdn.polymodloader.com/gh/rtdekid-source/editor/main/`
 
-Target game version: PolyTrack `0.6.3`.
+The manifest points PolyTrack 0.6.3 to release **0.2.0**.
 
-## Reset test
+## Version 0.2.0
 
-1. Remove any older PolyTrack Editor Toolkit entry from PML.
-2. Add the repository URL above again.
-3. Confirm the mod card shows version `0.1.0`.
-4. Reload PolyTrack.
-5. Open Firefox Console and look for:
-   - `[polytrack-editor-toolkit-v2] INIT_OK`
-6. Press `F8`. A small diagnostic panel should appear.
+- Keeps the working F8 show/hide shortcut.
+- Adds a live top-down X/Z minimap.
+- Shows occupied track cells using the actual rotated tile footprint for each part.
+- Adds Y-height filters (All or an individual height).
+- Shows part-type counts for the selected height.
+- Refreshes the track snapshot while the panel is open.
 
-You can also run this Console check:
+## How to use
 
-```js
-window.__polyTrackEditorToolkit
-```
+1. Open a track in the PolyTrack editor.
+2. Press **F8** to open or hide the toolkit.
+3. Choose **All** or a **Y** layer to filter the map and piece counts.
+4. The map refreshes automatically while visible.
 
-It should return an object with `initialized: true`.
+## Compatibility and implementation
 
-## Why this build is deliberately small
+- PolyTrack: `0.6.3`
+- PolyModLoader API: `0.6.3`
+- Editor integration: `112.bundle.js` constructor hook for the editor's track manager and part catalog.
+- Track data: read-only `getTrackData().forEachPart(...)` snapshots and each part's rotated tile footprint.
 
-The previous releases combined several unverified editor hooks with the initial loader setup. This reset first verifies the actual PML module lifecycle and key handling. Once this baseline works, the minimap, layer inspector, and native area-tool integration can be added incrementally and tested separately.
+The minimap is read-only. It does not yet change the track, implement a new selection rectangle, or change layer visibility in the 3D viewport. Those will be separate features after the minimap is confirmed working in-game.
+
+Version `0.1.0` is retained as the known-good loader/F8 diagnostic fallback.
