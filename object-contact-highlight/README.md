@@ -10,17 +10,18 @@ Add this URL in PML:
 
 ## Controls
 
-- Contact highlighting is enabled by default in the editor.
+- Contact preview is enabled by default in the editor.
 - Press **F9** to toggle it. The key can be changed in PML Keybinds.
-- Cyan slabs mark face-to-face contact between occupied editor tiles.
-- Red translucent markers indicate tiles occupied by more than one object.
+- Cyan face markers show where the currently selected block will touch existing placed objects.
+- Red markers show tiles where the selected block would overlap existing objects.
+- Markers move with the prospective placement position and update before the block is placed.
 
 ## Detection scope
 
-This version uses PolyTrack's rotated editor tile footprints. It marks exact shared tile boundaries and overlapping occupied tiles; it does not calculate triangle-level mesh intersections or edge-only/corner-only contact. Highlights are an editor overlay and do not modify track data.
+The preview uses PolyTrack's rotated editor tile footprints and the editor's current prospective placement cell. It highlights shared tile faces and occupied-tile overlaps. It does not calculate triangle-level mesh intersections or edge-only/corner-only contact. The overlay does not modify track data.
 
 ## Compatibility
 
 - PolyTrack: `0.6.3`
 - PolyModLoader: `0.6.3`
-- Editor render hooks target the matching `112.bundle.js` from the PML 0.6.3 source.
+- Editor preview hook: `112.bundle.js` from the PolyTrack 0.6.3 source.
