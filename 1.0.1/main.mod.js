@@ -647,7 +647,7 @@ class PolyTrackEditorToolkit extends PolyMod {
   init = async (pml) => {
     const state = {
       initialized: true,
-      version: "1.0.0",
+      version: "1.0.1",
       editorAttached: false,
       panel: null,
       editor: null,
