@@ -142,6 +142,8 @@ function mountEditorPanel(editor, trackManager, partCatalog) {
       : "No selection";
     copyButton.disabled = selectedParts.length === 0;
     cutButton.disabled = selectedParts.length === 0;
+    const shownCells = activeLayer === null ? cells : cells.filter(cell => cell.y === activeLayer);
+    statsNode.textContent = parts.length + " pieces · " + cells.length + " occupied tiles · " + layers.length + " heights · " + shownCells.length + " visible tiles";
     renderParts();
     renderDetails();
     drawMap();
@@ -386,7 +388,9 @@ function mountEditorPanel(editor, trackManager, partCatalog) {
       }
       layers = Array.from(perLayer.entries()).map(entry => ({ y: entry[0], parts: entry[1].size })).sort((a,b) => a.y - b.y);
       if (activeLayer !== null && !perLayer.has(activeLayer)) activeLayer = null;
-      if (selectedPart && !parts.some(part => part.id === selectedPart.id && part.x === selectedPart.x && part.y === selectedPart.y && part.z === selectedPart.z)) selectedPart = null;
+      if (selectedPart) {
+        selectedPart = parts.find(part => part.id === selectedPart.id && part.x === selectedPart.x && part.y === selectedPart.y && part.z === selectedPart.z) || null;
+      }
       if (selectionBounds) updateSelection();
       else render();
     } catch (error) {
