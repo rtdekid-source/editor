@@ -686,12 +686,13 @@ class PolyTrackEditorToolkit extends PolyMod {
       "this.__ptetSelectBounds=(x0,y0,z0,x1,y1,z1,cut)=>qn.call(this,x0,y0,z0,x1,y1,z1,!!cut);",
       "this.__ptetPasteAtCursor=()=>On.call(this);",
       "this.__ptetHasClipboard=()=>null!=(0,i.gn)(this,Cn,'f')||null!=(0,i.gn)(this,Wn,'f');",
-      "this.__ptetFocusAt=(x,y,z)=>{const target=new w.Pq0(x*W.A.partSize,y*W.A.partSize,z*W.A.partSize);const camera=(0,i.gn)(this,qe,'f');const controls=(0,i.gn)(this,De,'f');const offset=camera.position.clone().sub(controls.target);controls.target.copy(target);camera.position.copy(target.clone().add(offset));controls.update();};"
+      "this.__ptetFocusAt=(x,y,z)=>{const target=new w.Pq0(x*W.A.partSize,y*W.A.partSize,z*W.A.partSize);const camera=(0,i.gn)(this,qe,'f');const controls=(0,i.gn)(this,De,'f');const offset=camera.position.clone().sub(controls.target);controls.target.copy(target);camera.position.copy(target.clone().add(offset));controls.update();};",
+      "window.__polyTrackEditorToolkit && window.__polyTrackEditorToolkit.attach(this,o,a);"
     ].join("");
     pml.registerChunkMixin(EDITOR_CHUNK, {
       type: MixinType.INSERT,
       token: EDITOR_ATTACH_TOKEN,
-      func: "window.__polyTrackEditorToolkit && window.__polyTrackEditorToolkit.attach(this,o,a),(" + injected + "),"
+      func: "(()=>{" + injected + "})(),"
     });
     console.info("[" + MOD_ID + "] INIT_OK — minimap, selection, clipboard, inspector, and camera tools registered.");
   };
