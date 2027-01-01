@@ -1,8 +1,8 @@
 {
   "name": "PolyTrack Editor Toolkit",
   "author": "rtdekid-source",
-  "id": "polytrack-editor-toolkit-v2",
+  "id": "polytrack-editor-toolkit-v3",
   "latest": {
-    "0.6.3": "0.2.0"
+    "0.6.3": "0.3.0"
   }
 }
